@@ -1,8 +1,8 @@
 // server.js
-// 运行环境：Node.js 18+
-// 依赖：express  mysql2  cors
-// 安装：npm install express mysql2 cors
-// 启动：node server.js
+// Runtime Environment: Node.js 18+
+// Dependencies: express  mysql2  cors
+// Installation: npm install express mysql2 cors
+// Start: node server.js
 
 const express = require('express');
 const mysql   = require('mysql2/promise');
@@ -13,7 +13,7 @@ app.use(cors());
 app.use(express.json());
 
 // ============================================================
-// ⚙️  数据库配置：改成你自己的 MySQL 信息
+// ⚙️  Database Configuration: Your own MySQL information
 // ============================================================
 const DB_CONFIG = {
   host:     'localhost',
@@ -24,11 +24,11 @@ const DB_CONFIG = {
 };
 // ============================================================
 
-// 创建连接池（复用连接，提高性能）
+// Create connection pool (reuse connections, improve performance)
 const pool = mysql.createPool(DB_CONFIG);
 
 // ============================================================
-// 建表 SQL（如果表不存在则自动创建）
+// Table Creation SQL (automatically creates table if it doesn't exist)
 // ============================================================
 const CREATE_TABLE_SQL = `
 CREATE TABLE IF NOT EXISTS game_records (
@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS game_records (
 `;
 
 // ============================================================
-// POST /api/records  ← 手机 App 上传数据的接口
+// POST /api/records  ← API endpoint for mobile app to upload data
 // ============================================================
 app.post('/api/records', async (req, res) => {
   const d = req.body; // JSON received from the mobile app
@@ -101,7 +101,7 @@ app.post('/api/records', async (req, res) => {
 });
 
 // ============================================================
-// GET /api/records?user_id=U001  ← 可选：查询某用户的所有记录
+// GET /api/records?user_id=U001  ← Query all records for a specific user
 // ============================================================
 app.get('/api/records', async (req, res) => {
   const { user_id } = req.query;
@@ -116,7 +116,7 @@ app.get('/api/records', async (req, res) => {
 });
 
 // ============================================================
-// 启动服务器
+// Start the server
 // ============================================================
 async function main() {
   // Automatically create table
